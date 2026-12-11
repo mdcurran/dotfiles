@@ -51,6 +51,21 @@ ln -sf "$PWD"/starship/starship.toml "$HOME"/.config/starship.toml
 mkdir -p "$HOME"/atuin
 ln -sf "$PWD"/atuin/config.toml "$HOME"/atuin/config.toml
 
+# Rex configuration.
+mkdir -p "$HOME"/.config/rex
+mkdir -p "$HOME"/.config/rex/themes
+ln -sf "$PWD"/rex/init.lua "$HOME"/.config/rex/init.lua
+ln -sf "$PWD"/rex/themes/dracula "$HOME"/.config/rex/themes/dracula
+
+# Apply the Rex theme and font, which are stored in the app's settings. This
+# needs Rex to be running with Remote Control turned on.
+if command -v rex > /dev/null 2>&1; then
+    rex --autostart=false config reload > /dev/null 2>&1
+    # shellcheck disable=SC1010 # "do" is a rex subcommand here.
+    rex --autostart=false do apply_appearance ||
+        echo 'Rex appearance not applied. Run "Apply Appearance" from the Rex command palette instead.'
+fi
+
 # Source these during bootstrapping to reflect changes in the current shell session.
 source "$HOME"/.zshrc "$HOME"/.zprofile
 

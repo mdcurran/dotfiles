@@ -64,6 +64,9 @@ export CMAKE_PREFIX_PATH="/opt/homebrew/opt/llvm"
 export STARSHIP_CONFIG="$HOME/.config/starship.toml"
 eval "$(starship init zsh)"
 
+# Rex.
+export REX_CONFIG="$HOME/.config/rex/init.lua"
+
 # The next line updates PATH for the Google Cloud SDK.
 if [ -f '$HOME/google-cloud-sdk/path.zsh.inc' ]; then . '$HOME/google-cloud-sdk/path.zsh.inc'; fi
 
