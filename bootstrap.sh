@@ -48,7 +48,6 @@ mkdir -p "$HOME"/atuin
 ln -sf "$PWD"/atuin/config.toml "$HOME"/atuin/config.toml
 
 # Rex configuration.
-mkdir -p "$HOME"/.config/rex
 mkdir -p "$HOME"/.config/rex/themes
 ln -sf "$PWD"/rex/init.lua "$HOME"/.config/rex/init.lua
 ln -sf "$PWD"/rex/themes/dracula "$HOME"/.config/rex/themes/dracula

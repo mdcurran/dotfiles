@@ -11,16 +11,34 @@ else
     ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)";
 fi
 
-# Tap any third-party repositories.
-brew tap homebrew/cask;
-brew tap homeport/tap;
-brew tap mdcurran/taps;
-brew tap nats-io/nats-tools;
-brew tap oven-sh/bun;
-brew tap speakeasy-api/homebrew-tap;
+# Tap and trust any third-party repositories.
+tap_names=()
+tap_with_trust() {
+    local tap_name="$1"
+    shift
+
+    brew tap "$tap_name" "$@" || return
+    tap_names+=("$tap_name")
+}
+
+tap_with_trust homeport/tap;
+tap_with_trust mdcurran/taps;
+tap_with_trust nats-io/nats-tools;
+tap_with_trust oven-sh/bun;
+tap_with_trust speakeasy-api/homebrew-tap;
+
+if ((${#tap_names[@]})); then
+    brew trust --tap "${tap_names[@]}";
+fi
 
 # Install or upgrade.
 brew bundle;
+
+# When upgrading GnuPG, daemons (keyboxd, gpg-agent) from the old version are
+# still running. Next time gpg is called, we see warnings about outdated
+# versions. Instead, let's kill the daemons so they restart on the correct
+# version after the next gpg call.
+gpgconf --kill all;
 
 # Clean-up and diagnose any potential problems.
 brew cleanup && brew doctor;
