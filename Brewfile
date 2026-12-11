@@ -83,7 +83,6 @@ cask "dash"
 cask "discord"
 cask "flux"  # f.lux
 cask "firefox"
-cask "ghostty"
 cask "mullvad-vpn"
 cask "ngrok"
 cask "orbstack"
