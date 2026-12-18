@@ -18,7 +18,7 @@ require("lazy").setup({
     -- Git repository. ripgrep is a dependency.
     {
         "nvim-telescope/telescope.nvim",
-        branch = "0.1.x",
+        version = "*",
         dependencies = { "nvim-lua/plenary.nvim" },
     },
 
@@ -26,8 +26,13 @@ require("lazy").setup({
     -- source files. This is used in conjunction with other plugins to provide
     -- syntax highlighting, syntax error detection, and a bunch of other stuff
     -- to make the vim experience easier.
+    --
+    -- Neovim does the parsing and highlighting itself. This plugin installs
+    -- the parser for each language, along with the rules (queries) for how to
+    -- highlight it. Building a parser requires the tree-sitter-cli package.
     {
         "nvim-treesitter/nvim-treesitter",
+        branch = "main",
         build = ":TSUpdate",
     },
 
@@ -39,17 +44,27 @@ require("lazy").setup({
         end,
     },
 
-    -- LSP Zero provides LSP support for any language required. It has a
-    -- number of dependencies to enhance the editor, such as autocomplete, a
-    -- package manager for fetching LSPs easier, etc.
+    -- Additional LSP support not offered by the native Neovim LSP.
     {
-        "VonHeikemen/lsp-zero.nvim",
-        branch = "v3.x",
+        "mason-org/mason-lspconfig.nvim",
         dependencies = {
-            "williamboman/mason.nvim",
-            "williamboman/mason-lspconfig.nvim",
+            "mason-org/mason.nvim",
             "neovim/nvim-lspconfig",
-            "hrsh7th/nvim-cmp",
+        },
+    },
+
+    -- Prevents incorrect diagnostics when editing Neovim configuration
+    -- files.
+    {
+        "folke/lazydev.nvim",
+        ft = "lua",
+        opts = {},
+    },
+
+    -- Autocomplete.
+    {
+        "hrsh7th/nvim-cmp",
+        dependencies = {
             "hrsh7th/cmp-nvim-lsp",
             "hrsh7th/cmp-buffer",
             "hrsh7th/cmp-path",
@@ -103,14 +118,6 @@ require("lazy").setup({
         "f-person/git-blame.nvim"
     },
 
-    -- Hotkey-based buffer hooks/code navigation.
-    {
-        "ThePrimeagen/harpoon",
-        branch = "harpoon2",
-        dependencies = { "nvim-lua/plenary.nvim" },
-    },
-
-    -- Shortcuts for easy line commenting.
     {
         "numToStr/Comment.nvim",
         lazy = false,

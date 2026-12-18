@@ -32,5 +32,8 @@ vim.opt.updatetime = 50
 -- Add a line at column 80 as a reference point.
 vim.opt.colorcolumn = "80"
 
+-- Always show the sign column.
+vim.opt.signcolumn = "yes"
+
 -- Replace the bottom bar with the command prompt when in-use.
 vim.opt.cmdheight = 0
