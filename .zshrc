@@ -67,6 +67,9 @@ eval "$(starship init zsh)"
 # Rex.
 export REX_CONFIG="$HOME/.config/rex/init.lua"
 
+# Mistral.
+export PATH="/Users/maxcurran/.mistral/bin:$PATH"
+
 # The next line updates PATH for the Google Cloud SDK.
 if [ -f '$HOME/google-cloud-sdk/path.zsh.inc' ]; then . '$HOME/google-cloud-sdk/path.zsh.inc'; fi
 
